@@ -42,15 +42,15 @@ export const PLANS: Record<SubscriptionPlan, PlanDefinition> = {
     features: [
       "2 event types",
       "Single user workspace",
-      "Unlimited bookings",
-      "Public booking page",
-      "Email notifications",
+      "Up to 2 custom booking questions",
+      "Unlimited bookings & public page",
+      "Email notifications & .ics invites",
     ],
   },
   PRO: {
     id: "PRO",
     name: "Pro",
-    price: 12,
+    price: 999,
     tagline: "For freelancers and small teams.",
     limits: {
       maxEventTypes: 20,
@@ -60,15 +60,15 @@ export const PLANS: Record<SubscriptionPlan, PlanDefinition> = {
     features: [
       "20 event types",
       "Up to 5 team members",
-      "Custom booking questions",
-      "Booking approvals",
+      "Up to 10 custom booking questions",
+      "Booking approvals & reminders",
       "Analytics dashboard",
     ],
   },
   BUSINESS: {
     id: "BUSINESS",
     name: "Business",
-    price: 39,
+    price: 2999,
     tagline: "For agencies and growing teams.",
     limits: {
       maxEventTypes: null,
@@ -78,9 +78,9 @@ export const PLANS: Record<SubscriptionPlan, PlanDefinition> = {
     features: [
       "Unlimited event types",
       "Unlimited team members",
-      "Customer CRM",
-      "Priority support",
-      "Everything in Pro",
+      "Unlimited booking questions",
+      "Customer CRM & booking history",
+      "Everything in Pro + priority support",
     ],
   },
 }
@@ -124,4 +124,8 @@ export function usagePercent(current: number, limit: number | null): number {
 
 export function formatLimit(limit: number | null): string {
   return limit === null ? "Unlimited" : String(limit)
+}
+
+export function formatPrice(price: number): string {
+  return `₹${price.toLocaleString("en-IN")}`
 }
